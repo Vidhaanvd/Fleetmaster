@@ -58,3 +58,4 @@ This is a comprehensive Vendor Cab and Driver Onboarding System built with Pytho
 - **Fault Tolerance**: The system is designed to be stateless. If a server fails, a load balancer can redirect traffic to another instance.
 - **Data Integrity**: Transactions are used (Django default) to ensure atomicity of operations (e.g., assigning a driver to a vehicle).
 - **Error Handling**: Comprehensive error pages and logging are configured.
+# Fleetmaster
