@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="header">
+    <h1>Drivers</h1>
+    <a href="#" class="btn">Add Driver</a>
+</div>
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>License</th>
+                <th>Assigned Vehicle</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for driver in drivers %}
+            <tr>
+                <td>{{ driver.name }}</td>
+                <td>{{ driver.license_number }}</td>
+                <td>{{ driver.assigned_vehicle.registration_number|default:"-" }}</td>
+                <td>
+                    <span
+                        style="padding: 0.25rem 0.5rem; border-radius: 999px; background: {% if driver.is_active %}#dcfce7; color: #15803d;{% else %}#fee2e2; color: #b91c1c;{% endif %}">
+                        {{ driver.is_active|yesno:"Active,Inactive" }}
+                    </span>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No drivers found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="header">
+    <h1>Dashboard</h1>
+    <div>Welcome, {{ user.vendor_profile.name }}</div>
+</div>
+
+<div class="card">
+    <h2>Overview</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+        <div style="background: #e0f2fe; padding: 1rem; border-radius: 0.5rem; color: #0369a1;">
+            <h3>Total Vehicles</h3>
+            <p style="font-size: 2rem; font-weight: bold;">{{ total_vehicles }}</p>
+        </div>
+        <div style="background: #dcfce7; padding: 1rem; border-radius: 0.5rem; color: #15803d;">
+            <h3>Active Drivers</h3>
+            <p style="font-size: 2rem; font-weight: bold;">{{ active_drivers }}</p>
+        </div>
+        <div style="background: #fee2e2; padding: 1rem; border-radius: 0.5rem; color: #b91c1c;">
+            <h3>Pending Docs</h3>
+            <p style="font-size: 2rem; font-weight: bold;">{{ pending_docs }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>Recent Activity</h2>
+    <p>System monitoring logs would appear here.</p>
+</div>
+{% endblock %}

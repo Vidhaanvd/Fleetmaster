@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="header">
+    <h1>Vehicles</h1>
+    <a href="#" class="btn">Add Vehicle</a>
+</div>
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>Registration</th>
+                <th>Model</th>
+                <th>Fuel Type</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for vehicle in vehicles %}
+            <tr>
+                <td>{{ vehicle.registration_number }}</td>
+                <td>{{ vehicle.model }}</td>
+                <td>{{ vehicle.get_fuel_type_display }}</td>
+                <td>
+                    <span
+                        style="padding: 0.25rem 0.5rem; border-radius: 999px; background: {% if vehicle.is_active %}#dcfce7; color: #15803d;{% else %}#fee2e2; color: #b91c1c;{% endif %}">
+                        {{ vehicle.is_active|yesno:"Active,Inactive" }}
+                    </span>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No vehicles found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
